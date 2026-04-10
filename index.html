@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biomedic — Community Platform Voorstel | Constellation</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:        #173F3F;
+      --orange:      #FE6E36;
+      --black:       #1B1C21;
+      --darkgreen:   #160C15;
+      --white:       #FFFFFF;
+      --text-light:  rgba(255,255,255,0.75);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Satoshi', sans-serif;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    em { font-style: normal; color: var(--orange); }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(27,28,33,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    nav img { height: 26px; }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    .nav-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active { background: var(--orange); color: var(--white); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 2.5rem 6rem;
+      overflow: hidden;
+      background: var(--darkgreen);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 30% 60%, rgba(23,63,63,0.9) 0%, rgba(22,12,21,0.95) 60%);
+    }
+
+    .hero-clouds {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .hero-ellipse {
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254,110,54,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-astronaut {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 90vh;
+      max-height: 700px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .eyebrow span { display: inline-block; width: 32px; height: 2px; background: var(--orange); }
+
+    h1 {
+      font-size: clamp(4rem, 9vw, 8rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin-bottom: 3rem;
+    }
+
+    .hero-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+
+    .hero-meta-item label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-meta-item value {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* INTRO STRIP */
+    .intro-strip { background: var(--orange); padding: 3rem 2.5rem; }
+
+    .intro-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .big-num {
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--white);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .intro-strip p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+    }
+
+    /* SECTIONS */
+    .section { padding: 7rem 2.5rem; }
+    .section--dark { background: var(--black); }
+    .section--teal { background: var(--teal); }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    /* GRIDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+
+    /* CHALLENGE CARDS */
+    .challenge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    .challenge-item {
+      padding: 1.75rem;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .challenge-item .icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .challenge-item .icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .challenge-item h4 { font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--white); }
+    .challenge-item p { font-size: 0.85rem; color: var(--text-light); }
+
+    /* TIMELINE */
+    .timeline {
+      margin-top: 4rem;
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -3rem;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .timeline-body { flex: 1; }
+
+    .weeks {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-body h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+
+    .timeline-body p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+    }
+
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tag--orange {
+      background: rgba(254,110,54,0.12);
+      color: var(--orange);
+      border-color: rgba(254,110,54,0.25);
+    }
+
+    /* FEATURE TABLE */
+    .feature-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    .feature-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .feature-table td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+      color: var(--text-light);
+      vertical-align: top;
+    }
+
+    .feature-table td:first-child { color: var(--white); font-weight: 500; width: 45%; }
+    .feature-table td:nth-child(2) { width: 14%; }
+    .feature-table tbody tr:hover td { background: rgba(254,110,54,0.04); }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    .badge--new {
+      background: rgba(254,110,54,0.15);
+      color: var(--orange);
+      border: 1px solid rgba(254,110,54,0.3);
+    }
+
+    .badge--future {
+      background: rgba(23,63,63,0.6);
+      color: #7ecfcf;
+      border: 1px solid rgba(126,207,207,0.25);
+    }
+
+    .badge--oos {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* INTEGRATIONS */
+    .integration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .integration-card {
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .integration-card .int-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .integration-card p { font-size: 0.85rem; color: var(--text-light); }
+
+    /* NEEDS */
+    .needs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .need-card {
+      padding: 2.5rem;
+      border-radius: 16px;
+      background: var(--teal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .need-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -0.5rem;
+      right: 1rem;
+      font-size: 6rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .need-card h4 { font-size: 1.05rem; color: var(--white); margin-bottom: 0.75rem; }
+    .need-card p { font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+
+    /* RISK TABLE */
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3rem;
+    }
+
+    .risk-table th {
+      text-align: left;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .risk-table td {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: top;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .risk-table td:first-child { color: var(--white); font-weight: 600; width: 30%; }
+    .risk-table tbody tr:hover td { background: rgba(254,110,54,0.04); }
+
+    /* OOS */
+    .oos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .oos-card {
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .oos-card h4 { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+    .oos-card p { font-size: 0.85rem; color: rgba(255,255,255,0.35); }
+
+    /* APPROACH */
+    .approach-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+
+    .approach-card-header { padding: 2rem 2rem 1.5rem; background: var(--teal); }
+    .approach-card-header.orange { background: var(--orange); }
+
+    .approach-card-header .step-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.5rem;
+    }
+
+    .approach-card-header h3 { font-size: 1.5rem; color: var(--white); }
+
+    .approach-card-body { padding: 2rem; background: rgba(255,255,255,0.03); }
+    .approach-card-body p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem; }
+    .approach-card-body p:last-child { margin-bottom: 0; }
+
+    .approach-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--orange);
+      padding: 1rem 0;
+      align-self: center;
+    }
+
+    .approach-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      margin-top: 3rem;
+      align-items: stretch;
+    }
+
+    /* PRICING TIERS */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .tier-card {
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tier-card.featured {
+      border-color: var(--orange);
+      box-shadow: 0 0 40px rgba(254,110,54,0.12);
+    }
+
+    .tier-head {
+      padding: 2rem 2rem 1.5rem;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .tier-card.featured .tier-head {
+      background: rgba(254,110,54,0.1);
+      border-bottom-color: rgba(254,110,54,0.2);
+    }
+
+    .tier-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .tier-head h3 { font-size: 1.4rem; color: var(--white); margin-bottom: 0.75rem; }
+
+    .tier-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .tier-price .currency {
+      font-size: 1.2rem;
+      vertical-align: super;
+      color: var(--orange);
+    }
+
+    .tier-price .period {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-light);
+      letter-spacing: 0;
+    }
+
+    .tier-body { padding: 1.75rem 2rem; flex: 1; }
+
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .tier-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .tier-features li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      background: var(--orange);
+      border-radius: 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3.5 3.5L13 4.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: contain;
+    }
+
+    .tier-foot {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .tier-card.featured .tier-foot {
+      background: rgba(254,110,54,0.06);
+      border-top-color: rgba(254,110,54,0.2);
+    }
+
+    .tier-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.5;
+    }
+
+    .retainer-banner {
+      margin-top: 2rem;
+      padding: 2rem 2.5rem;
+      border-radius: 16px;
+      background: var(--teal);
+      border: 1px solid rgba(126,207,207,0.2);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .retainer-banner h4 { font-size: 1.1rem; color: var(--white); margin-bottom: 0.4rem; }
+    .retainer-banner p { font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+
+    .retainer-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .retainer-price .r-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .retainer-price .r-sub {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.2rem;
+    }
+
+    .pricing-note {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--teal);
+      padding: 6rem 2rem 8rem;
+      text-align: center;
+      min-height: 600px;
+    }
+
+    .cta-section .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(254,110,54,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section .cta-clouds {
+      position: absolute;
+      bottom: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .cta-section .cta-astronaut {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      height: 70vh;
+      max-height: 550px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-content p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 3rem;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .step-item p { color: var(--white); font-size: 0.95rem; font-weight: 500; margin: 0; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer img { height: 22px; opacity: 0.6; }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    .divider { height: 1px; background: rgba(255,255,255,0.07); margin: 0; }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .panel {
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .panel h4 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+    .panel p { font-size: 0.88rem; color: var(--text-light); }
+
+    /* LANGUAGE */
+    [data-lang] { display: none !important; }
+    .lang-nl [data-lang="nl"] { display: block !important; }
+    .lang-nl [data-lang="nl"].inline { display: inline !important; }
+    .lang-nl [data-lang="nl"].flex { display: flex !important; }
+    .lang-en [data-lang="en"] { display: block !important; }
+    .lang-en [data-lang="en"].inline { display: inline !important; }
+    .lang-en [data-lang="en"].flex { display: flex !important; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4,
+      .challenge-grid, .integration-grid,
+      .needs-grid, .oos-grid, .panel-grid,
+      .approach-grid-3, .tier-grid { grid-template-columns: 1fr; }
+      .hero-astronaut { height: 50vh; right: -5%; opacity: 0.4; }
+      .intro-strip-inner { flex-direction: column; gap: 1rem; }
+      nav { padding: 1rem; }
+      .timeline::before { display: none; }
+      .retainer-banner { grid-template-columns: 1fr; }
+      .retainer-price { text-align: left; }
+    }
+  </style>
+</head>
+<body class="lang-nl">
+
+  <!-- NAV -->
+  <nav>
+    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663031309018/VUvMUdEsLdUtSsXl.png" alt="Constellation" />
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-nl" onclick="setLang('nl')">NL</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <span class="nav-tag">
+        <span data-lang="nl" class="inline">Vertrouwelijk Voorstel</span>
+        <span data-lang="en" class="inline">Confidential Proposal</span>
+      </span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <img src="assets/clouds.webp" alt="" class="hero-clouds" />
+    <div class="hero-ellipse"></div>
+    <img src="assets/astronaut.png" alt="" class="hero-astronaut" />
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span></span>
+        <span data-lang="nl" class="inline">Community Platform Voorstel</span>
+        <span data-lang="en" class="inline">Community Platform Proposal</span>
+      </div>
+      <h1>Bio<em>medic</em></h1>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <label data-lang="nl" class="inline">Type project</label>
+          <label data-lang="en" class="inline">Project type</label>
+          <value>
+            <span data-lang="nl" class="inline">Community Platform + PWA</span>
+            <span data-lang="en" class="inline">Community Platform + PWA</span>
+          </value>
+        </div>
+        <div class="hero-meta-item">
+          <label data-lang="nl" class="inline">Opgesteld</label>
+          <label data-lang="en" class="inline">Prepared</label>
+          <value>
+            <span data-lang="nl" class="inline">April 2026</span>
+            <span data-lang="en" class="inline">April 2026</span>
+          </value>
+        </div>
+        <div class="hero-meta-item">
+          <label data-lang="nl" class="inline">Opgesteld door</label>
+          <label data-lang="en" class="inline">Prepared by</label>
+          <value>Aldo Calitz, Constellation</value>
+        </div>
+        <div class="hero-meta-item">
+          <label data-lang="nl" class="inline">Status</label>
+          <label data-lang="en" class="inline">Status</label>
+          <value>
+            <span data-lang="nl" class="inline">Concept ter beoordeling</span>
+            <span data-lang="en" class="inline">Draft for Review</span>
+          </value>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <div class="intro-strip-inner">
+      <div class="big-num">30<br /><span style="font-size:0.4em; font-weight:400; letter-spacing:0.05em;"><span data-lang="nl" class="inline">Jaar</span><span data-lang="en" class="inline">Years</span></span></div>
+      <p data-lang="nl">Biomedic heeft 30 jaar expertise opgebouwd in echografie en röntgentechnologie. Het platform dat we voorstellen zet die expertise in als het sterkste commerciële instrument dat jullie ooit hebben gehad: een directe lijn naar 2.190 professionals, op elk moment, zonder tussenpersoon.</p>
+      <p data-lang="en">Biomedic has built 30 years of expertise in ultrasound and X-ray technology. The platform we are proposing turns that expertise into the most powerful commercial instrument you have ever had: a direct line to 2,190 professionals, at any moment, without an intermediary.</p>
+    </div>
+  </div>
+
+  <!-- 01 CONTEXT -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">01 &mdash; <span data-lang="nl" class="inline">Context</span><span data-lang="en" class="inline">Context</span></p>
+      <div class="grid-2">
+        <div>
+          <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem;">
+            <span data-lang="nl">De jaren tussen aankopen zijn jullie grootste commerciële risico.</span>
+            <span data-lang="en">The years between purchases are your biggest commercial risk.</span>
+          </h2>
+          <p data-lang="nl">Biomedic verkoopt apparatuur met een aankoopwaarde van EUR 30.000 tot EUR 100.000 per transactie. De verkoopcyclus duurt minimaal drie maanden, soms twee tot drie jaar. En tussen aankopen zit er gemiddeld zeven tot tien jaar. In die periode verliest Biomedic het commerciële contact met de klant, ook al doen jullie onderhoud en preventief onderhoud.</p>
+          <p data-lang="en">Biomedic sells equipment with a transaction value of EUR 30,000 to EUR 100,000. The sales cycle takes a minimum of three months, sometimes two to three years. And between purchases, there is an average of seven to ten years. During that period, Biomedic loses commercial contact with the customer, even while performing maintenance and preventive maintenance.</p>
+          <br />
+          <p data-lang="nl">Het gevolg: wanneer een klant klaar is voor de volgende aankoop, is Biomedic niet meer top-of-mind. De relatie bestaat nog, maar de commerciële aanwezigheid is weg. Een concurrent die in die tussenliggende jaren wél aanwezig is geweest, heeft een structureel voordeel.</p>
+          <p data-lang="en">The result: when a customer is ready for their next purchase, Biomedic is no longer top-of-mind. The relationship exists, but the commercial presence is gone. A competitor who was present during those intervening years has a structural advantage.</p>
+          <br />
+          <p data-lang="nl">Het community platform lost dit op. Niet door te pushen, maar door aanwezig te zijn met waarde: trainingsmateriaal, software-updates, gebruikshandleidingen, onderhoudshistorie. Informatie die de klant nodig heeft, aangeboden op het moment dat het relevant is.</p>
+          <p data-lang="en">The community platform solves this. Not by pushing, but by being present with value: training materials, software updates, user manuals, maintenance history. Information the customer needs, delivered at the moment it is relevant.</p>
+        </div>
+        <div class="challenge-grid">
+          <div class="challenge-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h4 data-lang="nl">Verloren contact</h4>
+            <h4 data-lang="en">Lost contact</h4>
+            <p data-lang="nl">7 tot 10 jaar tussen aankopen zonder gestructureerde communicatie. Klanten vergeten wie Biomedic is voordat ze klaar zijn om opnieuw te kopen.</p>
+            <p data-lang="en">7 to 10 years between purchases with no structured communication. Customers forget who Biomedic is before they are ready to buy again.</p>
+          </div>
+          <div class="challenge-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h4 data-lang="nl">Gebroken digitale infrastructuur</h4>
+            <h4 data-lang="en">Broken digital infrastructure</h4>
+            <p data-lang="nl">De "Inloggen" en "Webshop" knoppen op biomedic.nl leiden naar 404-pagina's. De belofte van een digitaal portaal bestaat al, maar is nooit ingelost.</p>
+            <p data-lang="en">The "Inloggen" and "Webshop" buttons on biomedic.nl lead to 404 pages. The promise of a digital portal already exists, but has never been fulfilled.</p>
+          </div>
+          <div class="challenge-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+            <h4 data-lang="nl">Expertise zonder platform</h4>
+            <h4 data-lang="en">Expertise without a platform</h4>
+            <p data-lang="nl">Biomedic heeft de kennis om klanten beter te laten werken met hun apparatuur. Maar er is geen kanaal om die kennis te distribueren op schaal.</p>
+            <p data-lang="en">Biomedic has the knowledge to help customers use their equipment better. But there is no channel to distribute that knowledge at scale.</p>
+          </div>
+          <div class="challenge-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </div>
+            <h4 data-lang="nl">Drie doelgroepen, geen scheiding</h4>
+            <h4 data-lang="en">Three audiences, no separation</h4>
+            <p data-lang="nl">Verloskundigen, dierenartsen en ziekenhuizen hebben fundamenteel verschillende behoeften. Een generieke aanpak dient niemand goed.</p>
+            <p data-lang="en">Midwives, veterinarians, and hospitals have fundamentally different needs. A generic approach serves no one well.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 02 IMPLEMENTATION PLAN -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">02 &mdash; <span data-lang="nl" class="inline">Implementatieplan</span><span data-lang="en" class="inline">Implementation Plan</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem;">
+        <span data-lang="nl">Drie fases.<br />Nul verrassingen.</span>
+        <span data-lang="en">Three phases.<br />Zero surprises.</span>
+      </h2>
+      <p style="max-width: 560px; margin-bottom: 0;">
+        <span data-lang="nl">Elke fase heeft een duidelijk afgebakende scope, heldere deliverables en een akkoordmoment voordat de volgende fase begint. Er wordt niets gestart zonder wederzijdse goedkeuring.</span>
+        <span data-lang="en">Every phase has a defined scope, clear deliverables, and a sign-off gate before the next begins. Nothing moves forward without mutual approval.</span>
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">01</div>
+          <div class="timeline-body">
+            <div class="weeks"><span data-lang="nl" class="inline">Weken</span><span data-lang="en" class="inline">Weeks</span> 1&ndash;2</div>
+            <h3 data-lang="nl">Ontdekking &amp; Architectuur</h3>
+            <h3 data-lang="en">Discovery &amp; Architecture</h3>
+            <p data-lang="nl">We starten met een volledige technische en inhoudelijke analyse: doelgroepsegmentatie, contentarchitectuur, notificatiestrategie, en de definitie van de MVP-scope. Niets wordt gebouwd totdat deze fase is afgerond en goedgekeurd.</p>
+            <p data-lang="en">We begin with a full technical and content analysis: audience segmentation, content architecture, notification strategy, and MVP scope definition. Nothing is built until this phase is complete and approved.</p>
+            <div class="timeline-tags">
+              <span class="tag"><span data-lang="nl" class="inline">Doelgroepanalyse</span><span data-lang="en" class="inline">Audience analysis</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">Contentarchitectuur</span><span data-lang="en" class="inline">Content architecture</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">Technische scope</span><span data-lang="en" class="inline">Technical scope</span></span>
+              <span class="tag tag--orange"><span data-lang="nl" class="inline">Akkoordmoment</span><span data-lang="en" class="inline">Sign-off gate</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">02</div>
+          <div class="timeline-body">
+            <div class="weeks"><span data-lang="nl" class="inline">Weken</span><span data-lang="en" class="inline">Weeks</span> 3&ndash;8</div>
+            <h3 data-lang="nl">Design &amp; MVP Build</h3>
+            <h3 data-lang="en">Design &amp; MVP Build</h3>
+            <p data-lang="nl">Ontwerp en bouw van de PWA-kern: authenticatie, pushnotificaties, contentbeheer, en de eerste doelgroepstroom live. De website wordt gelijktijdig vernieuwd voor visuele consistentie. Wekelijkse voortgangsupdates.</p>
+            <p data-lang="en">Design and build of the PWA core: authentication, push notifications, content management, and the first audience stream live. The website is refreshed simultaneously for visual consistency. Weekly progress updates.</p>
+            <div class="timeline-tags">
+              <span class="tag"><span data-lang="nl" class="inline">UX/UI Design</span><span data-lang="en" class="inline">UX/UI Design</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">PWA ontwikkeling</span><span data-lang="en" class="inline">PWA development</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">CMS inrichting</span><span data-lang="en" class="inline">CMS setup</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">Website refresh</span><span data-lang="en" class="inline">Website refresh</span></span>
+              <span class="tag tag--orange"><span data-lang="nl" class="inline">MVP lancering</span><span data-lang="en" class="inline">MVP launch</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">03</div>
+          <div class="timeline-body">
+            <div class="weeks"><span data-lang="nl" class="inline">Weken</span><span data-lang="en" class="inline">Weeks</span> 9&ndash;16</div>
+            <h3 data-lang="nl">Uitbreiding &amp; Optimalisatie</h3>
+            <h3 data-lang="en">Expansion &amp; Optimisation</h3>
+            <p data-lang="nl">Activering van de overige doelgroepen, integratie van onderhoudshistorie, UX-testing op basis van gebruiksdata, en iteratieve verbeteringen. Het platform groeit mee met wat de data laat zien.</p>
+            <p data-lang="en">Activation of remaining audience segments, maintenance history integration, UX testing based on usage data, and iterative improvements. The platform grows with what the data shows.</p>
+            <div class="timeline-tags">
+              <span class="tag"><span data-lang="nl" class="inline">Doelgroep 2 &amp; 3</span><span data-lang="en" class="inline">Audience 2 &amp; 3</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">Servicehistorie integratie</span><span data-lang="en" class="inline">Service history integration</span></span>
+              <span class="tag"><span data-lang="nl" class="inline">UX testing</span><span data-lang="en" class="inline">UX testing</span></span>
+              <span class="tag tag--orange"><span data-lang="nl" class="inline">Volledige lancering</span><span data-lang="en" class="inline">Full launch</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 03 SCOPE OF WORK -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">03 &mdash; <span data-lang="nl" class="inline">Scope van het werk</span><span data-lang="en" class="inline">Scope of Work</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 2rem;">
+        <span data-lang="nl">Wat er gebouwd wordt.</span>
+        <span data-lang="en">What gets built.</span>
+      </h2>
+
+      <table class="feature-table">
+        <thead>
+          <tr>
+            <th><span data-lang="nl" class="inline">Functionaliteit</span><span data-lang="en" class="inline">Feature</span></th>
+            <th><span data-lang="nl" class="inline">Status</span><span data-lang="en" class="inline">Status</span></th>
+            <th><span data-lang="nl" class="inline">Toelichting</span><span data-lang="en" class="inline">Notes</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span data-lang="nl" class="inline">Progressive Web App (PWA) kern</span><span data-lang="en" class="inline">Progressive Web App (PWA) core</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Installeerbaar op iOS, Android en desktop. Werkt op alle apparaten zonder app store.</span><span data-lang="en" class="inline">Installable on iOS, Android, and desktop. Works on all devices without an app store.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Pushnotificaties</span><span data-lang="en" class="inline">Push notifications</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Segmenteerbaar per doelgroep. Werkt op mobiel en desktop. Geen app store vereist.</span><span data-lang="en" class="inline">Segmentable per audience. Works on mobile and desktop. No app store required.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Doelgroepsegmentatie (3 streams)</span><span data-lang="en" class="inline">Audience segmentation (3 streams)</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Verloskundigen, dierenartsen en ziekenhuizen zien elk hun eigen content. Systeembrede berichten (recalls, updates) bereiken alle groepen.</span><span data-lang="en" class="inline">Midwives, veterinarians, and hospitals each see their own content. System-wide messages (recalls, updates) reach all groups.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Contentbeheersysteem (CMS)</span><span data-lang="en" class="inline">Content management system (CMS)</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Eenvoudig te bedienen door het Biomedic-team. Artikelen, video's, handleidingen en FAQ's per doelgroep publiceren.</span><span data-lang="en" class="inline">Easy to operate by the Biomedic team. Publish articles, videos, manuals, and FAQs per audience.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Downloadbare gebruikershandleidingen</span><span data-lang="en" class="inline">Downloadable user manuals</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Klanten vinden direct de handleiding voor hun apparaat. Geen telefoontjes meer voor verloren handleidingen.</span><span data-lang="en" class="inline">Customers find the manual for their device directly. No more calls for lost manuals.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">E-learning &amp; trainingsmateriaal</span><span data-lang="en" class="inline">E-learning &amp; training content</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Korte video's en instructies die klanten helpen hun apparatuur beter te gebruiken. Biomedic levert de content, wij bouwen het platform.</span><span data-lang="en" class="inline">Short videos and instructions that help customers use their equipment better. Biomedic provides the content, we build the platform.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Authenticatie &amp; gebruikersbeheer</span><span data-lang="en" class="inline">Authentication &amp; user management</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Veilige login per doelgroep. Beheer van gebruikers door het Biomedic-team.</span><span data-lang="en" class="inline">Secure login per audience segment. User management by the Biomedic team.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Website refresh (biomedic.nl)</span><span data-lang="en" class="inline">Website refresh (biomedic.nl)</span></td>
+            <td><span class="badge badge--new"><span data-lang="nl" class="inline">Nieuw</span><span data-lang="en" class="inline">New</span></span></td>
+            <td><span data-lang="nl" class="inline">Visuele vernieuwing van de bestaande website voor consistentie met het nieuwe platform. Gebroken links (Inloggen, Webshop) worden hersteld.</span><span data-lang="en" class="inline">Visual refresh of the existing website for consistency with the new platform. Broken links (Inloggen, Webshop) are resolved.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Onderhoudshistorie per apparaat</span><span data-lang="en" class="inline">Maintenance history per device</span></td>
+            <td><span class="badge badge--future"><span data-lang="nl" class="inline">Fase 2</span><span data-lang="en" class="inline">Phase 2</span></span></td>
+            <td><span data-lang="nl" class="inline">Integratie met het service field management systeem. Klanten zien de onderhoudshistorie van hun eigen apparatuur.</span><span data-lang="en" class="inline">Integration with the service field management system. Customers see the maintenance history of their own equipment.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">CRM-integratie (commercieel)</span><span data-lang="en" class="inline">CRM integration (commercial)</span></td>
+            <td><span class="badge badge--future"><span data-lang="nl" class="inline">Fase 3</span><span data-lang="en" class="inline">Phase 3</span></span></td>
+            <td><span data-lang="nl" class="inline">Koppeling met het commerciële CRM voor geautomatiseerde onboarding bij levering van nieuwe apparatuur.</span><span data-lang="en" class="inline">Connection to the commercial CRM for automated onboarding at the time of new equipment delivery.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 04 OUT OF SCOPE -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">04 &mdash; <span data-lang="nl" class="inline">Buiten scope</span><span data-lang="en" class="inline">Out of Scope</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">
+        <span data-lang="nl">Wat er nu niet in zit.</span>
+        <span data-lang="en">What is not included now.</span>
+      </h2>
+      <p style="max-width: 600px; color: var(--text-light); font-size: 0.95rem; margin-bottom: 0;">
+        <span data-lang="nl">Duidelijkheid over wat buiten scope valt beschermt jullie investering en voorkomt scope-uitbreiding tijdens het project.</span>
+        <span data-lang="en">Clarity on what is out of scope protects your investment and prevents scope creep during the project.</span>
+      </p>
+      <div class="oos-grid">
+        <div class="oos-card">
+          <h4 data-lang="nl">Native app (iOS/Android)</h4>
+          <h4 data-lang="en">Native app (iOS/Android)</h4>
+          <p data-lang="nl">De PWA levert dezelfde pushnotificaties en installeerbare ervaring zonder de kosten en doorlooptijd van een native app. Een native app kan in een latere fase worden overwogen op basis van gebruiksdata.</p>
+          <p data-lang="en">The PWA delivers the same push notifications and installable experience without the cost and lead time of a native app. A native app can be considered in a later phase based on usage data.</p>
+        </div>
+        <div class="oos-card">
+          <h4 data-lang="nl">E-commerce / online bestellen</h4>
+          <h4 data-lang="en">E-commerce / online ordering</h4>
+          <p data-lang="nl">Het platform is informatief van aard. Transactionele functionaliteit (offertes, bestellingen) is niet opgenomen in deze scope en vereist een aparte discovery.</p>
+          <p data-lang="en">The platform is informational in nature. Transactional functionality (quotes, orders) is not included in this scope and requires a separate discovery.</p>
+        </div>
+        <div class="oos-card">
+          <h4 data-lang="nl">Contentcreatie</h4>
+          <h4 data-lang="en">Content creation</h4>
+          <p data-lang="nl">Biomedic levert alle content: teksten, video's, handleidingen en FAQ's. Constellation bouwt het platform en de CMS-structuur. Contentstrategie kan als apart retaineronderdeel worden toegevoegd.</p>
+          <p data-lang="en">Biomedic provides all content: texts, videos, manuals, and FAQs. Constellation builds the platform and CMS structure. Content strategy can be added as a separate retainer component.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 05 YOUR INPUT -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">05 &mdash; <span data-lang="nl" class="inline">Wat wij van jullie nodig hebben</span><span data-lang="en" class="inline">What We Need From You</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">
+        <span data-lang="nl">Drie dingen om te starten.</span>
+        <span data-lang="en">Three things to get started.</span>
+      </h2>
+      <div class="needs-grid">
+        <div class="need-card" data-num="01">
+          <h4 data-lang="nl">Doelgroepkeuze voor de MVP</h4>
+          <h4 data-lang="en">Audience choice for the MVP</h4>
+          <p data-lang="nl">Welke van de drie doelgroepen gaat als eerste live? Verloskundigen (900), dierenartsen (1.200) of ziekenhuizen (90)? De keuze bepaalt de contentarchitectuur van de eerste fase.</p>
+          <p data-lang="en">Which of the three audiences goes live first? Midwives (900), veterinarians (1,200), or hospitals (90)? The choice determines the content architecture of the first phase.</p>
+        </div>
+        <div class="need-card" data-num="02">
+          <h4 data-lang="nl">Toegang tot bestaande systemen</h4>
+          <h4 data-lang="en">Access to existing systems</h4>
+          <p data-lang="nl">Toegang tot het service field management systeem voor de onderhoudshistorie-integratie, en de contactlijst van bestaande klanten voor de initiële uitnodigingscampagne.</p>
+          <p data-lang="en">Access to the service field management system for the maintenance history integration, and the existing customer contact list for the initial invitation campaign.</p>
+        </div>
+        <div class="need-card" data-num="03">
+          <h4 data-lang="nl">Content voor de lancering</h4>
+          <h4 data-lang="en">Content for launch</h4>
+          <p data-lang="nl">Minimaal vijf stukken content per doelgroep voor de MVP-lancering: gebruikershandleidingen, FAQ's, of trainingsmateriaal. Biomedic heeft de expertise, wij zorgen voor de structuur.</p>
+          <p data-lang="en">A minimum of five pieces of content per audience for the MVP launch: user manuals, FAQs, or training materials. Biomedic has the expertise, we provide the structure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 06 APPROACH -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">06 &mdash; <span data-lang="nl" class="inline">Onze aanpak</span><span data-lang="en" class="inline">Our Approach</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">
+        <span data-lang="nl">PWA boven native app. Hier is waarom.</span>
+        <span data-lang="en">PWA over native app. Here is why.</span>
+      </h2>
+      <p style="max-width: 700px; color: var(--text-light); font-size: 0.95rem; margin-bottom: 3rem;">
+        <span data-lang="nl">Jasper stelde initieel een native iOS/Android app voor. Na analyse van de use cases en de doelgroepen adviseren wij een Progressive Web App. Dit is geen compromis, het is de betere keuze voor Biomedic specifiek.</span>
+        <span data-lang="en">Jasper initially suggested a native iOS/Android app. After analysing the use cases and audiences, we recommend a Progressive Web App. This is not a compromise, it is the better choice for Biomedic specifically.</span>
+      </p>
+
+      <div class="approach-grid-3">
+        <div class="approach-card">
+          <div class="approach-card-header">
+            <div class="step-label"><span data-lang="nl" class="inline">Native App</span><span data-lang="en" class="inline">Native App</span></div>
+            <h3 data-lang="nl">Hoge overhead, lange doorlooptijd</h3>
+            <h3 data-lang="en">High overhead, long lead time</h3>
+          </div>
+          <div class="approach-card-body">
+            <p data-lang="nl">Een vergelijkbaar recent project vereiste 3 backend-ontwikkelaars, 3 frontend-ontwikkelaars en 2 designers. Doorlooptijd: 1 jaar. Twee aparte codebases (iOS en Android) die elk onderhoud vereisen. App store goedkeuring voor elke update.</p>
+            <p data-lang="en">A comparable recent project required 3 backend developers, 3 frontend developers, and 2 designers. Lead time: 1 year. Two separate codebases (iOS and Android) each requiring maintenance. App store approval for every update.</p>
+          </div>
+        </div>
+        <div class="approach-arrow">&rarr;</div>
+        <div class="approach-card">
+          <div class="approach-card-header orange">
+            <div class="step-label"><span data-lang="nl" class="inline">Progressive Web App</span><span data-lang="en" class="inline">Progressive Web App</span></div>
+            <h3 data-lang="nl">Sneller, goedkoper, even krachtig</h3>
+            <h3 data-lang="en">Faster, cheaper, equally powerful</h3>
+          </div>
+          <div class="approach-card-body">
+            <p data-lang="nl">1 codebase voor website, iOS en Android. Pushnotificaties werken op mobiel en desktop. Geen app store vereist. 1 frontend- en 1 backend-ontwikkelaar volstaan. Updates zijn direct live zonder goedkeuringsproces.</p>
+            <p data-lang="en">1 codebase for website, iOS, and Android. Push notifications work on mobile and desktop. No app store required. 1 frontend and 1 backend developer are sufficient. Updates go live immediately without an approval process.</p>
+            <p data-lang="nl">Medtronic, de wereldwijde benchmark in medische apparatuur, gebruikt exact dit model voor hun klantplatform. Het werkt bewezen op schaal.</p>
+            <p data-lang="en">Medtronic, the global benchmark in medical devices, uses exactly this model for their customer platform. It is proven to work at scale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 07 INVESTMENT -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">07 &mdash; <span data-lang="nl" class="inline">Investering</span><span data-lang="en" class="inline">Investment</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem;">
+        <span data-lang="nl">Vier opties. Eén richting.</span>
+        <span data-lang="en">Four options. One direction.</span>
+      </h2>
+      <p style="max-width: 650px; color: var(--text-light); font-size: 0.95rem; margin-bottom: 3rem;">
+        <span data-lang="nl">We bieden vier commerciële structuren aan. Elke optie levert waarde op een ander tempo en met een andere investering. De keuze hangt af van hoe snel jullie willen groeien en hoeveel jullie nu willen vastleggen.</span>
+        <span data-lang="en">We offer four commercial structures. Each option delivers value at a different pace and with a different investment. The choice depends on how fast you want to grow and how much you want to commit now.</span>
+      </p>
+
+      <div class="tier-grid">
+
+        <!-- OPTION 1: FOUNDATION -->
+        <div class="tier-card">
+          <div class="tier-head">
+            <div class="tier-label"><span data-lang="nl" class="inline">Optie 1</span><span data-lang="en" class="inline">Option 1</span></div>
+            <h3 data-lang="nl">Foundation</h3>
+            <h3 data-lang="en">Foundation</h3>
+            <div class="tier-price">
+              <span class="currency">&euro;</span>9.800
+            </div>
+          </div>
+          <div class="tier-body">
+            <p class="tier-desc">
+              <span data-lang="nl">De MVP. Eén doelgroep live, pushnotificaties actief, basisinhoud beschikbaar. Snel te lanceren, schaalbaar naar de volgende fases.</span>
+              <span data-lang="en">The MVP. One audience live, push notifications active, basic content available. Fast to launch, scalable to the next phases.</span>
+            </p>
+            <ul class="tier-features">
+              <li><span data-lang="nl" class="inline">PWA kern (iOS, Android, desktop)</span><span data-lang="en" class="inline">PWA core (iOS, Android, desktop)</span></li>
+              <li><span data-lang="nl" class="inline">Pushnotificaties voor 1 doelgroep</span><span data-lang="en" class="inline">Push notifications for 1 audience</span></li>
+              <li><span data-lang="nl" class="inline">Basisinhoud: handleidingen, FAQ's</span><span data-lang="en" class="inline">Basic content: manuals, FAQs</span></li>
+              <li><span data-lang="nl" class="inline">Authenticatie &amp; gebruikersbeheer</span><span data-lang="en" class="inline">Authentication &amp; user management</span></li>
+              <li><span data-lang="nl" class="inline">Eenvoudig CMS</span><span data-lang="en" class="inline">Simple CMS</span></li>
+            </ul>
+          </div>
+          <div class="tier-foot">
+            <p class="tier-note">
+              <span data-lang="nl" class="inline">Website refresh en doelgroepen 2 &amp; 3 zijn beschikbaar als aparte toevoeging. Looptijd: 6&ndash;8 weken.</span>
+              <span data-lang="en" class="inline">Website refresh and audiences 2 &amp; 3 are available as separate additions. Duration: 6&ndash;8 weeks.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- OPTION 2: PLATFORM -->
+        <div class="tier-card">
+          <div class="tier-head">
+            <div class="tier-label"><span data-lang="nl" class="inline">Optie 2</span><span data-lang="en" class="inline">Option 2</span></div>
+            <h3 data-lang="nl">Platform</h3>
+            <h3 data-lang="en">Platform</h3>
+            <div class="tier-price">
+              <span class="currency">&euro;</span>18.500
+            </div>
+          </div>
+          <div class="tier-body">
+            <p class="tier-desc">
+              <span data-lang="nl">Alle drie de doelgroepen live, volledige CMS-inrichting, website refresh inbegrepen. Het complete platform, klaar voor de markt.</span>
+              <span data-lang="en">All three audiences live, full CMS setup, website refresh included. The complete platform, ready for the market.</span>
+            </p>
+            <ul class="tier-features">
+              <li><span data-lang="nl" class="inline">Alles in Foundation</span><span data-lang="en" class="inline">Everything in Foundation</span></li>
+              <li><span data-lang="nl" class="inline">Alle 3 doelgroepen gesegmenteerd</span><span data-lang="en" class="inline">All 3 audiences segmented</span></li>
+              <li><span data-lang="nl" class="inline">Volledig CMS per doelgroep</span><span data-lang="en" class="inline">Full CMS per audience</span></li>
+              <li><span data-lang="nl" class="inline">Website refresh (biomedic.nl)</span><span data-lang="en" class="inline">Website refresh (biomedic.nl)</span></li>
+              <li><span data-lang="nl" class="inline">E-learning contentstructuur</span><span data-lang="en" class="inline">E-learning content structure</span></li>
+              <li><span data-lang="nl" class="inline">UX-testing na lancering</span><span data-lang="en" class="inline">UX testing post-launch</span></li>
+            </ul>
+          </div>
+          <div class="tier-foot">
+            <p class="tier-note">
+              <span data-lang="nl" class="inline">Servicehistorie-integratie beschikbaar als fase 2. Looptijd: 12&ndash;14 weken.</span>
+              <span data-lang="en" class="inline">Service history integration available as phase 2. Duration: 12&ndash;14 weeks.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- OPTION 3: FULL BUILD -->
+        <div class="tier-card featured">
+          <div class="tier-head">
+            <div class="tier-label"><span data-lang="nl" class="inline">Optie 3 &mdash; Aanbevolen</span><span data-lang="en" class="inline">Option 3 &mdash; Recommended</span></div>
+            <h3 data-lang="nl">Full Build</h3>
+            <h3 data-lang="en">Full Build</h3>
+            <div class="tier-price">
+              <span class="currency">&euro;</span>28.000
+            </div>
+          </div>
+          <div class="tier-body">
+            <p class="tier-desc">
+              <span data-lang="nl">Het volledige platform inclusief servicehistorie-integratie, CRM-onboarding automatisering en 12 maanden iteratieve ondersteuning na lancering.</span>
+              <span data-lang="en">The full platform including service history integration, CRM onboarding automation, and 12 months of iterative support post-launch.</span>
+            </p>
+            <ul class="tier-features">
+              <li><span data-lang="nl" class="inline">Alles in Platform</span><span data-lang="en" class="inline">Everything in Platform</span></li>
+              <li><span data-lang="nl" class="inline">Servicehistorie-integratie</span><span data-lang="en" class="inline">Service history integration</span></li>
+              <li><span data-lang="nl" class="inline">CRM onboarding automatisering</span><span data-lang="en" class="inline">CRM onboarding automation</span></li>
+              <li><span data-lang="nl" class="inline">12 maanden iteratieve updates</span><span data-lang="en" class="inline">12 months iterative updates</span></li>
+              <li><span data-lang="nl" class="inline">Maandelijkse voortgangsrapportage</span><span data-lang="en" class="inline">Monthly progress reporting</span></li>
+              <li><span data-lang="nl" class="inline">Prioriteitsondersteuning</span><span data-lang="en" class="inline">Priority support</span></li>
+            </ul>
+          </div>
+          <div class="tier-foot">
+            <p class="tier-note">
+              <span data-lang="nl" class="inline">Vaste prijs. Looptijd: 14&ndash;16 weken voor volledige lancering, daarna 12 maanden iteratieve ondersteuning inbegrepen.</span>
+              <span data-lang="en" class="inline">Fixed price. Duration: 14&ndash;16 weeks for full launch, then 12 months iterative support included.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- OPTION 4: PARTNERSHIP RETAINER -->
+        <div class="tier-card">
+          <div class="tier-head">
+            <div class="tier-label"><span data-lang="nl" class="inline">Optie 4 &mdash; Partnerschap</span><span data-lang="en" class="inline">Option 4 &mdash; Partnership</span></div>
+            <h3 data-lang="nl">Partnership Retainer</h3>
+            <h3 data-lang="en">Partnership Retainer</h3>
+            <div class="tier-price">
+              <span class="currency">&euro;</span>2.200 <span class="period">/ <span data-lang="nl" class="inline">maand</span><span data-lang="en" class="inline">month</span></span>
+            </div>
+          </div>
+          <div class="tier-body">
+            <p class="tier-desc">
+              <span data-lang="nl">Dezelfde scope als Full Build, maar geleverd in maandelijkse iteraties. Jullie betalen per maand voor wat er die maand gebouwd en opgeleverd wordt. Geen risico van een grote eenmalige investering.</span>
+              <span data-lang="en">The same scope as Full Build, but delivered in monthly iterations. You pay per month for what is built and delivered that month. No risk of a large one-time investment.</span>
+            </p>
+            <ul class="tier-features">
+              <li><span data-lang="nl" class="inline">Alles in Full Build</span><span data-lang="en" class="inline">Everything in Full Build</span></li>
+              <li><span data-lang="nl" class="inline">Maandelijkse levering &amp; facturatie</span><span data-lang="en" class="inline">Monthly delivery &amp; invoicing</span></li>
+              <li><span data-lang="nl" class="inline">Flexibel op te schalen of te pauzeren</span><span data-lang="en" class="inline">Flexible to scale up or pause</span></li>
+              <li><span data-lang="nl" class="inline">Minimale looptijd: 12 maanden</span><span data-lang="en" class="inline">Minimum term: 12 months</span></li>
+              <li><span data-lang="nl" class="inline">Maandelijks vooruit gefactureerd</span><span data-lang="en" class="inline">Invoiced monthly in advance</span></li>
+            </ul>
+          </div>
+          <div class="tier-foot">
+            <p class="tier-note">
+              <span data-lang="nl" class="inline">Totale waarde over 12 maanden: EUR 26.400. Maandelijks vooruit betaald. Bij opzegging ontvangen jullie alles wat tot dat moment is opgeleverd.</span>
+              <span data-lang="en" class="inline">Total value over 12 months: EUR 26,400. Paid monthly in advance. On cancellation, you retain everything delivered up to that point.</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="pricing-note">
+        <span data-lang="nl" class="inline">Alle bedragen zijn exclusief BTW. Hostingkosten, domeinregistratie en eventuele derde-partij software-abonnementen zijn niet inbegrepen en worden apart gecommuniceerd. Betalingsstructuur: 50% bij akkoord, 50% bij oplevering (voor vaste prijzen).</span>
+        <span data-lang="en" class="inline">All amounts exclude VAT. Hosting costs, domain registration, and any third-party software subscriptions are not included and will be communicated separately. Payment structure: 50% on agreement, 50% on delivery (for fixed prices).</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 08 RISK MANAGEMENT -->
+  <section class="section section--dark">
+    <div class="container">
+      <p class="section-label">08 &mdash; <span data-lang="nl" class="inline">Risicobeheer</span><span data-lang="en" class="inline">Risk Management</span></p>
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem;">
+        <span data-lang="nl">Risico's die we kennen. Mitigaties die we hebben.</span>
+        <span data-lang="en">Risks we know. Mitigations we have.</span>
+      </h2>
+      <table class="risk-table">
+        <thead>
+          <tr>
+            <th><span data-lang="nl" class="inline">Risico</span><span data-lang="en" class="inline">Risk</span></th>
+            <th><span data-lang="nl" class="inline">Kans</span><span data-lang="en" class="inline">Likelihood</span></th>
+            <th><span data-lang="nl" class="inline">Mitigatie</span><span data-lang="en" class="inline">Mitigation</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span data-lang="nl" class="inline">Lage adoptie bij lancering</span><span data-lang="en" class="inline">Low adoption at launch</span></td>
+            <td><span data-lang="nl" class="inline">Gemiddeld</span><span data-lang="en" class="inline">Medium</span></td>
+            <td><span data-lang="nl" class="inline">Lancering koppelen aan een concrete trigger: levering van nieuwe apparatuur. Klanten worden uitgenodigd op het moment dat ze het meest ontvankelijk zijn.</span><span data-lang="en" class="inline">Link launch to a concrete trigger: delivery of new equipment. Customers are invited at the moment they are most receptive.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Content niet op tijd beschikbaar</span><span data-lang="en" class="inline">Content not available on time</span></td>
+            <td><span data-lang="nl" class="inline">Gemiddeld</span><span data-lang="en" class="inline">Medium</span></td>
+            <td><span data-lang="nl" class="inline">Minimale contentdrempel voor lancering: 5 stukken per doelgroep. Platform lanceert met bestaande handleidingen en FAQ's terwijl nieuwe content wordt toegevoegd.</span><span data-lang="en" class="inline">Minimum content threshold for launch: 5 pieces per audience. Platform launches with existing manuals and FAQs while new content is added.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Scope-uitbreiding tijdens het project</span><span data-lang="en" class="inline">Scope creep during the project</span></td>
+            <td><span data-lang="nl" class="inline">Laag</span><span data-lang="en" class="inline">Low</span></td>
+            <td><span data-lang="nl" class="inline">Elke fase heeft een vastgelegde scope en een akkoordmoment. Nieuwe wensen worden gedocumenteerd en geprioriteerd voor de volgende fase, niet toegevoegd aan de lopende fase.</span><span data-lang="en" class="inline">Each phase has a defined scope and sign-off gate. New requests are documented and prioritised for the next phase, not added to the current one.</span></td>
+          </tr>
+          <tr>
+            <td><span data-lang="nl" class="inline">Technische integratie service systeem</span><span data-lang="en" class="inline">Technical integration with service system</span></td>
+            <td><span data-lang="nl" class="inline">Laag</span><span data-lang="en" class="inline">Low</span></td>
+            <td><span data-lang="nl" class="inline">Servicehistorie-integratie is gepland voor fase 2, na de MVP-lancering. Dit geeft tijd voor een grondige technische analyse van het service field management systeem zonder de MVP-lancering te vertragen.</span><span data-lang="en" class="inline">Service history integration is planned for phase 2, after the MVP launch. This allows time for thorough technical analysis of the service field management system without delaying the MVP launch.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 09 NEXT STEPS -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <img src="assets/clouds.webp" alt="" class="cta-clouds" />
+    <img src="assets/astronaut.png" alt="" class="cta-astronaut" />
+    <div class="cta-content">
+      <p class="section-label" style="color: rgba(255,255,255,0.6);">09 &mdash; <span data-lang="nl" class="inline">Volgende stappen</span><span data-lang="en" class="inline">Next Steps</span></p>
+      <h2>
+        <span data-lang="nl">Drie stappen<br />naar de start.</span>
+        <span data-lang="en">Three steps<br />to the start.</span>
+      </h2>
+      <p data-lang="nl">Dit voorstel is geldig tot 30 april 2026. Zodra jullie een keuze hebben gemaakt, plannen we een kickoff en starten we met fase 1.</p>
+      <p data-lang="en">This proposal is valid until 30 April 2026. Once you have made a choice, we schedule a kickoff and begin phase 1.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <p data-lang="nl">Kies een optie en bevestig per e-mail aan aldo@uxconstellation.com</p>
+          <p data-lang="en">Choose an option and confirm by email to aldo@uxconstellation.com</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <p data-lang="nl">Wij sturen de overeenkomst en de eerste factuur (50% bij vaste prijzen)</p>
+          <p data-lang="en">We send the agreement and the first invoice (50% for fixed prices)</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <p data-lang="nl">Kickoff-sessie binnen 5 werkdagen: discovery, architectuur en planning</p>
+          <p data-lang="en">Kickoff session within 5 business days: discovery, architecture, and planning</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663031309018/VUvMUdEsLdUtSsXl.png" alt="Constellation" />
+      <p>uxconstellation.com &mdash; aldo@uxconstellation.com</p>
+      <p data-lang="nl">&copy; 2026 Constellation. Vertrouwelijk.</p>
+      <p data-lang="en">&copy; 2026 Constellation. Confidential.</p>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.getElementById('btn-nl').classList.toggle('active', lang === 'nl');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+
+</body>
+</html>
